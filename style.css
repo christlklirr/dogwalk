@@ -1531,6 +1531,7 @@ dialog {
   background: #146d83;
   color: #fff;
 }
+#routeForm[hidden],
 #routeShare[hidden],
 #routeClear[hidden] {
   display: none;

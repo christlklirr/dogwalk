@@ -8,7 +8,8 @@
 // The round walk (RoutePlanner.plan) is built too, but set aside for now (Notion, 3.12.2026).
 function setupPlanner(map, getStart) {
   const el = (id) => document.getElementById(id);
-  if (!el("routeForm") || !window.RoutePlanner) return;
+  // While the form is hidden (see index.html), the planner stays off, also for shared links.
+  if (!el("routeForm") || el("routeForm").hidden || !window.RoutePlanner) return;
   let line = null,
     marks = [],
     points = [], // tapped points: L.marker
