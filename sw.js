@@ -11,6 +11,8 @@ const FILES = [
   "details.js",
   "time.js",
   "weather.js",
+  "route.js",
+  "planner.js",
   "icons.js",
   "data.js",
   "bans-parks.json",

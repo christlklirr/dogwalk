@@ -18,7 +18,7 @@
   <body>
     <header>
       <a class="brand" href="./"><img src="wauz-up.png" alt="Wauz up" /></a
-      ><span class="headerline"></span><span id="appVersion">Wiener Pfotenwege · V72</span
+      ><span class="headerline"></span><span id="appVersion">Wiener Pfotenwege · V73</span
       ><a id="feedback" class="feedback-link" target="_blank" rel="noopener" hidden
         >Feedback</a
       ><button id="info" aria-label="Informationen und Datenquellen">
@@ -57,6 +57,20 @@
               <ul id="weatherTips" class="weather-tips"></ul>
             </div>
           </div>
+          <!-- Way planner A → B, first simple version (see planner.js, route.js). -->
+          <form id="routeForm" class="time-box route-box" autocomplete="off">
+            <p class="time-title"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg> Weg planen</p>
+            <label class="route-field">Von <input id="routeFrom" type="search" placeholder="Unser Standort" /></label>
+            <label class="route-field">Nach <input id="routeTo" type="search" placeholder="Adresse in Wien" /></label>
+            <label class="route-check"><input type="checkbox" id="routeDog" checked /> mit Hund</label>
+            <button type="button" id="routePick" class="route-pick" aria-pressed="false">Punkte auf der Karte antippen</button>
+            <div class="route-actions">
+              <button type="submit" id="routePlan">Weg planen</button>
+              <button type="button" id="routeShare" class="info-toggle" hidden>Weg teilen</button>
+              <button type="button" id="routeClear" class="info-toggle" hidden>Weg löschen</button>
+            </div>
+            <p id="routeText" class="time-note" role="status"></p>
+          </form>
           <section class="base-legend" aria-label="Flächenlegende">
             <div id="layers"></div>
           </section>
@@ -129,6 +143,12 @@
           <span>Entdecken</span>
           <span id="layersCount" hidden></span>
         </button>
+        <!-- While tapping points for "Weg planen" (see planner.js). -->
+        <div id="pointBar" hidden>
+          <span id="pointCount"></span>
+          <small id="pointText">Tippen = Punkt setzen · Punkt antippen = entfernen · Punkt ziehen = verschieben · auf den Weg tippen = Punkt dazwischen. Der letzte Punkt ist das Ziel.</small>
+          <span class="point-buttons"><button type="button" id="pointPlan">Weg planen</button><button type="button" id="pointDone">Fertig</button></span>
+        </div>
         <!-- Shown once on the first visit (phones). -->
         <div id="layersHint" hidden>Hier Hundezonen, Sackerl &amp; mehr einblenden</div>
       </section>
@@ -161,6 +181,7 @@
         <li>Deinen Standort fragt die Seite nur, wenn du auf das Standort-Zeichen tippst. Er bleibt auf deinem Gerät.</li>
         <li>Damit die Karte lädt, erfahren die Kartendienste, welchen Ausschnitt du gerade ansiehst. Was du in die Suche tippst, geht an die Adresssuche der Stadt Wien.</li>
         <li>Das Wetter fragen wir für die Mitte von Wien ab, nicht für deinen Standort.</li>
+        <li>Wenn du einen Weg teilst, stehen seine Punkte im Link, auch der Start. Gespeichert wird nichts.</li>
         <li>Bei Hundesalons und Tierbedarf gibt es einen Link zu Google Maps. Google erfährt davon erst, wenn du ihn antippst.</li>
         <li>Was du ins Feedback schreibst, landet in unserer Feedback-Liste in Notion.</li>
       </ul>
@@ -179,6 +200,8 @@
     <script src="details.js"></script>
     <script src="icons.js"></script>
     <script src="environment.js"></script>
+    <script src="route.js"></script>
+    <script src="planner.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

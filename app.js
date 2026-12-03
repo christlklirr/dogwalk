@@ -394,6 +394,14 @@ async function start() {
   });
   setupEnvironment(map);
   setupDetails(map);
+  // Start of a planned round: our location, else the searched address, else the middle of the map.
+  setupPlanner(map, () =>
+    position
+      ? { latlng: position.getLatLng(), label: "Unser Standort" }
+      : found
+        ? { latlng: found.getLatLng(), label: found.getPopup()?.getContent() || "gesuchte Adresse" }
+        : { latlng: map.getCenter(), label: "Kartenmitte" },
+  );
   // Address search: the City of Vienna's free address service, the map jumps to the first hit.
   let found = null;
   byId("search").onsubmit = async (event) => {

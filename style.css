@@ -1404,6 +1404,142 @@ dialog {
   font-size: 12px;
   color: #606d62;
 }
+/* "Weg planen": same tinted box as the time choice. */
+.route-field {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  margin: 4px 0;
+  font-size: 13px;
+}
+.route-field input {
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #b9cdd2;
+  border-radius: 8px;
+  font: inherit;
+}
+.route-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+  font-size: 13px;
+}
+.route-check[hidden] {
+  display: none;
+}
+.route-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 4px;
+}
+#routePlan {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 16px;
+  background: #146d83;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.route-pick {
+  display: block;
+  margin: 6px 0 2px;
+  padding: 6px 10px;
+  border: 1px dashed #146d83;
+  border-radius: 14px;
+  background: #fff;
+  color: #146d83;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.route-pick[aria-pressed="true"] {
+  background: #146d83;
+  color: #fff;
+  border-style: solid;
+}
+/* Tapped points: numbers, "Start", and a flag for the Ziel. */
+.route-point span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #146d83;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 1px 4px #0005;
+}
+.route-point-start span {
+  width: auto;
+  padding: 0 6px;
+  border-radius: 13px;
+  font-size: 11px;
+}
+.route-point-ziel span {
+  background: #e6870b;
+}
+#map.route-picking {
+  cursor: crosshair;
+}
+/* Bar on the map while tapping points. */
+#pointBar {
+  position: absolute;
+  z-index: 700;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 4px;
+  width: min(92%, 420px);
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fffffb;
+  box-shadow: 0 2px 12px #193e3333;
+  font-size: 13px;
+}
+#pointBar[hidden] {
+  display: none;
+}
+#pointBar small {
+  color: #49534a;
+}
+.point-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.point-buttons button {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1px solid #146d83;
+  border-radius: 16px;
+  background: #fff;
+  color: #146d83;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+#pointPlan {
+  background: #146d83;
+  color: #fff;
+}
+#routeShare[hidden],
+#routeClear[hidden] {
+  display: none;
+}
+#routePlan:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 /* Weather in "Wann geht ihr?": one line, then tips for the dog. */
 .weather[hidden],
 #weatherAlert[hidden] {

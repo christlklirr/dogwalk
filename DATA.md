@@ -60,3 +60,20 @@ Viel los tagsüber: SEHENSWUERDIGOGD, TOURISTIKHTSBIGOGD, TOURISTIKHTSVSLOGD, FU
 | Baustellen | BAUSTELLENLINOGD, BAUSTELLENPKTOGD | Aktuelle Verkehrsbaustellen, Linien dick rot gestrichelt; Popup mit Art, Enddatum und erstem Satz des Pressetexts. Die „Bausperre“ der Flächenwidmung (BAUSPERRE82OGD, BAUSPERRE86OGD) ist keine Baustelle, sondern ein vorläufiges Bauverbot während einer Planänderung. |
 
 Geprüft, aber nicht nutzbar: Der Flächenwidmungsplan (GENFLWIDMUNGOGD) zeigt nur die Widmung, nicht wem eine Fläche gehört. Für Genossenschaften gibt es keine offenen Daten; Gemeindebauten gibt es als GEMBAUTENFLOGD.
+
+## Wegenetz für den Routenplaner (Dezember 2026)
+
+Quelle: OpenStreetMap (ODbL), Wien-Datei von download.openstreetmap.fr (täglich neu, ca. 50 MB).
+`node tools/build-paths.cjs` (nach `cd tools && npm install`) baut daraus den Ordner `paths/`: 238 Kacheln
+von etwa 1,5 × 1,7 km, zusammen ca. 9,6 MB (eine Kachel meist 20–50 KB, in der Innenstadt bis 270 KB).
+Für eine Runde lädt die App nur die Kacheln rund um den Start (höchstens 3 × 3).
+Enthalten: alle begehbaren Wege (Fußwege, Gehsteige, Parkwege, Durchgänge, Stiegen, Fußgängerzonen,
+ruhige und Hauptstraßen), mit Merkmalen: neben einer Hauptstraße, markierte Querung, Querung einer
+Hauptstraße, im Grünen, überdachter Durchgang, Brücke oder Unterführung, geteilter Rad- und Fußweg (schmal,
+wenn Breite unter 2,5 m eingetragen ist – nur bei ca. 5 %), Lärmstufe Straße und Schiene. Lärm kommt aus der
+amtlichen Lärmkarte (laerminfo.at, Lden 2022), Grün zusätzlich aus der Flächen-Mehrzweckkarte der Stadt Wien
+(FMZKGRUEN2OGD, wie auf der Karte: ein Weg ist grün, wenn ringsum zu mindestens 75 % Grün ist). Beide werden als
+Bild (WMS, ca. 5 m pro Pixel) gelesen und in tools/noise/ zwischengespeichert. Weggelassen: Autobahnen, private oder gesperrte Wege,
+Straßen, deren Gehsteige als eigene Linien eingetragen sind. Test 7. Bezirk (3 × 3 Kacheln): 97,8 % der
+Wegpunkte hängen in einem Netz zusammen. Die Kacheln sind eine abgeleitete Datenbank und bleiben unter der ODbL.
+

@@ -43,12 +43,14 @@ Anfang eingeklappt und zeigen, wie viele Ebenen sie enthalten. Farben: Petrol = 
 | `data.js` | Laden der Flächen-Daten der Stadt Wien |
 | `icons.js` | Icons, Legendenbilder, Muster |
 | `sw.js` | Offline-Speicher der App-Dateien |
+| `route.js` | Wegplaner: Stresspunkte, ruhigster Weg A → B über angetippte Punkte (Rundweg vorhanden, derzeit ohne Knopf), Tests in `tests/route.test.cjs` |
+| `planner.js` | „Weg planen“ in Entdecken: Von/Nach, Punkte antippen, ziehen, einfügen, Weg teilen per Link |
+| `paths/`, `tools/build-paths.cjs`, `tools/noise.cjs` | Wegenetz für den Wegplaner (OpenStreetMap-Kacheln mit Lärm und Grün, siehe DATA.md) |
 | `archiv/` | Früherer Rundwegplaner (`walk.js`, `walk.css`, `ROUTING.md`) mit Tests, nicht eingebunden |
 
 ## Starten und testen
 
-Lokal mit `node tools/serve.cjs` starten und `http://localhost:8781` öffnen. Die Tests des
-alten Rundwegplaners laufen mit `node --test archiv/`. Für eine neue Version die Zahl in `version.js` erhöhen.
+Lokal mit `node tools/serve.cjs` starten und `http://localhost:8781` öffnen. Die Tests laufen mit `node --test tests/` (Routenplaner) und `node --test archiv/` (alter Rundwegplaner). Für eine neue Version die Zahl in `version.js` erhöhen.
 
 ## Quellen
 
@@ -85,3 +87,14 @@ Zeitfensters nach Sonnenuntergang), nachts fast schwarz, jeweils mit weißer Sch
 Hinweise: Gewitter, Sturmböen (ab 60 km/h), heißer Asphalt (ab 25 °C mit Sonne, immer ab 30 °C),
 „Glatteis und Streusalz möglich“ (Boden oder Luft um 0 °C und Regen oder Schnee in den 12 Stunden davor, oder gefrierender Regen) und sonst „Streusalz möglich“ (Schnee oder Glätte in den letzten 3 Tagen oder den nächsten 24 Stunden, außer über 5 mm Regen bei Plusgraden haben das Salz seither weggespült). Dafür fragt die Seite auch die letzten 3 Tage ab. Die Warnungen (auch Streusalz)
 erscheinen auch rot auf der Karte. Antwortet der Dienst nicht, fehlt das Wetter einfach.
+
+## Weg planen (planner.js, route.js)
+
+In „Entdecken“ unter „Wann geht ihr?“: Von (leer = Standort), Nach, mit Hund. Oder „Punkte auf der Karte antippen“:
+Tippen setzt Punkte (nummeriert, der letzte ist das Ziel), Punkt antippen entfernt ihn, Punkt ziehen verschiebt ihn,
+auf den Weg tippen fügt einen Punkt dazwischen ein. Der Planer sucht den Weg mit den wenigsten Stresspunkten:
+Grün 0,45 pro Meter, normal 1, an Hauptstraßen 1,5, Lärm ab 65/70/75 dB 2/3/4 (nicht auf Brücken und in
+Unterführungen), Menschenmengen 3, Baustellen 3, geteilte Rad- und Fußwege 1,5 (schmale 3), Hauptstraße queren wie
+150 m Umweg (mit Zebrastreifen 40 m). Mit Hund: Verbotszonen gesperrt, Wege in und an Hundezonen wie Grün. Die
+Zeit aus „Wann geht ihr?“ zählt mit. „Weg teilen“ macht einen Link mit den Punkten (#weg=…&hund=…).
+

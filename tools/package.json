@@ -1,0 +1,9 @@
+{
+  "name": "dogwalk-tools",
+  "private": true,
+  "description": "Werkzeuge zum Aufbereiten der Daten (nicht Teil der App).",
+  "dependencies": {
+    "osm-pbf-parser": "^2.3.0",
+    "pngjs": "^7.0.0"
+  }
+}
